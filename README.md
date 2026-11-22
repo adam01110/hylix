@@ -7,8 +7,8 @@
 
   [![Repo Size](https://img.shields.io/github/repo-size/adam01110/hylix?style=flat-square&labelColor=504945&label=repo%20size&color=3c3836)](https://github.com/adam01110/hylix)
   <br />
-  [![Nix](https://img.shields.io/badge/Nix-flakes-689d6a?style=flat-square&labelColor=504945&logo=nixos&logoColor=ebdbb2)](https://nixos.wiki/wiki/Flakes)
-  [![Hyprland](https://img.shields.io/badge/Hyprland-Lua%20config-458588?style=flat-square&labelColor=504945&logo=hyprland&logoColor=ebdbb2)](https://hypr.land)
+  [![Nix](https://img.shields.io/badge/Nix-flakes-8ec07c?style=flat-square&labelColor=504945&logo=nixos&logoColor=ebdbb2)](https://nixos.wiki/wiki/Flakes)
+  [![Hyprland](https://img.shields.io/badge/Hyprland-Lua%20config-83a598?style=flat-square&labelColor=504945&logo=hyprland&logoColor=ebdbb2)](https://hypr.land)
 
   [Overview](#overview) - [Usage](#usage) - [Modules](#modules)
 </div>
