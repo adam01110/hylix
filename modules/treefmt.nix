@@ -19,6 +19,7 @@
         # keep-sorted start
         ".direnv/*"
         ".envrc"
+        ".tack/**"
         "assets/hylix-infra-sample.lua"
         "flake.nix"
         # keep-sorted end

@@ -2,32 +2,28 @@
   description = "Hyprland configuration framework";
 
   inputs = {
-    # keep-sorted start block=yes newline_separated=yes
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
+    empty = {
+      url = "file:///dev/null";
+      flake = false;
     };
-
-    import-tree.url = "github:vic/import-tree";
-
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # keep-sorted end
+    flake-parts.follows = "empty";
+    import-tree.follows = "empty";
+    nixpkgs.follows = "empty";
+    treefmt-nix.follows = "empty";
   };
 
-  outputs = inputs @ {
-    # keep-sorted start
-    flake-parts,
-    import-tree,
-    # keep-sorted end
-    ...
-  }:
-    flake-parts.lib.mkFlake {inherit inputs;} {
-      systems = inputs.nixpkgs.lib.systems.flakeExposed;
-      imports = [(import-tree ./modules)];
-    };
+  outputs = {self, ...} @ args:
+    let
+      tackInputs = import ./.tack {
+        overrides = args.tackOverrides or {};
+        flakeInputs = args;
+      };
+      resolvedSelf = self // {inherit inputs;};
+      inputs = tackInputs // {self = resolvedSelf;};
+      inherit (inputs) flake-parts import-tree;
+    in
+      flake-parts.lib.mkFlake {inherit inputs;} {
+        systems = inputs.nixpkgs.lib.systems.flakeExposed;
+        imports = [(import-tree ./modules)];
+      };
 }
