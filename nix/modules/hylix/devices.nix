@@ -13,10 +13,10 @@ _: {
       # keep-sorted end
       ;
     inherit
-      (import ../../lib {inherit lib;})
+      (import ../../../lib {inherit lib;})
       # keep-sorted start
-      mkHylixEnvLines
       mkHylixGeneratedConfig
+      mkHylixLuaCallLines
       ordering
       toLua
       # keep-sorted end
@@ -24,21 +24,22 @@ _: {
     inherit
       (lib.types)
       # keep-sorted start
-      attrsOf
-      str
+      anything
+      listOf
       # keep-sorted end
       ;
+
     cfg = config.programs.hylix;
 
-    envLines = mkHylixEnvLines toLua cfg.env;
+    lines = mkHylixLuaCallLines toLua "hl.device" cfg.devices;
   in {
-    options.programs.hylix.env = mkOption {
-      description = "environment variables set via hl.env()";
+    options.programs.hylix.devices = mkOption {
+      description = "device configurations passed to hl.device()";
 
-      type = attrsOf str;
-      default = {};
+      type = listOf anything;
+      default = [];
     };
 
-    config = mkHylixGeneratedConfig (cfg.env != {}) ordering.env "env" envLines;
+    config = mkHylixGeneratedConfig (cfg.devices != []) ordering.devices "devices" lines;
   };
 }

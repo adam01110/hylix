@@ -13,10 +13,10 @@ _: {
       # keep-sorted end
       ;
     inherit
-      (import ../../lib {inherit lib;})
+      (import ../../../lib {inherit lib;})
       # keep-sorted start
+      mkHylixEnvLines
       mkHylixGeneratedConfig
-      mkHylixLuaCallLines
       ordering
       toLua
       # keep-sorted end
@@ -24,22 +24,21 @@ _: {
     inherit
       (lib.types)
       # keep-sorted start
-      anything
-      listOf
+      attrsOf
+      str
       # keep-sorted end
       ;
-
     cfg = config.programs.hylix;
 
-    lines = mkHylixLuaCallLines toLua "hl.gesture" cfg.gestures;
+    envLines = mkHylixEnvLines toLua cfg.env;
   in {
-    options.programs.hylix.gestures = mkOption {
-      description = "gesture configurations passed to hl.gesture()";
+    options.programs.hylix.env = mkOption {
+      description = "environment variables set via hl.env()";
 
-      type = listOf anything;
-      default = [];
+      type = attrsOf str;
+      default = {};
     };
 
-    config = mkHylixGeneratedConfig (cfg.gestures != []) ordering.gestures "gestures" lines;
+    config = mkHylixGeneratedConfig (cfg.env != {}) ordering.env "env" envLines;
   };
 }

@@ -9,7 +9,9 @@
         deadnix.enable = true;
         keep-sorted.enable = true;
         nixf-diagnose.enable = true;
+        rumdl-format.enable = true;
         statix.enable = true;
+        yamllint.enable = true;
         # keep-sorted end
 
         yamlfmt = {
@@ -25,7 +27,6 @@
         ".direnv/*"
         ".tack/*"
         "assets/hylix-infra-sample.lua"
-        "flake.nix"
         # keep-sorted end
       ];
     };

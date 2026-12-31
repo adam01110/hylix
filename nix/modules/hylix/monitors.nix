@@ -13,7 +13,7 @@ _: {
       # keep-sorted end
       ;
     inherit
-      (import ../../lib {inherit lib;})
+      (import ../../../lib {inherit lib;})
       # keep-sorted start
       mkHylixGeneratedConfig
       mkHylixLines

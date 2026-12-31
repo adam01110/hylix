@@ -232,7 +232,7 @@
       .hylix
       ._generatedConfig;
 
-    expectedConfig = ../assets/hylix-infra-sample.lua;
+    expectedConfig = ../../assets/hylix-infra-sample.lua;
   in {
     checks.hylix-infra-sample-config =
       pkgs.runCommand "hylix-infra-sample-config" {

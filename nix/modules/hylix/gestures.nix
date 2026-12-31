@@ -13,7 +13,7 @@ _: {
       # keep-sorted end
       ;
     inherit
-      (import ../../lib {inherit lib;})
+      (import ../../../lib {inherit lib;})
       # keep-sorted start
       mkHylixGeneratedConfig
       mkHylixLuaCallLines
@@ -31,15 +31,15 @@ _: {
 
     cfg = config.programs.hylix;
 
-    lines = mkHylixLuaCallLines toLua "hl.device" cfg.devices;
+    lines = mkHylixLuaCallLines toLua "hl.gesture" cfg.gestures;
   in {
-    options.programs.hylix.devices = mkOption {
-      description = "device configurations passed to hl.device()";
+    options.programs.hylix.gestures = mkOption {
+      description = "gesture configurations passed to hl.gesture()";
 
       type = listOf anything;
       default = [];
     };
 
-    config = mkHylixGeneratedConfig (cfg.devices != []) ordering.devices "devices" lines;
+    config = mkHylixGeneratedConfig (cfg.gestures != []) ordering.gestures "gestures" lines;
   };
 }
